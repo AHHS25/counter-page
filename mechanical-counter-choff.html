@@ -1,237 +1,270 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Multi Counters</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Multi Counters</title>
 
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    :root{
-      --bg: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --line: rgba(2,6,23,.12);
-      --shadow: 0 12px 30px rgba(2,6,23,.10);
-      --primary: #0b4f6c;
-      --primary2: #01baef;
-      --btn: #0f172a;
-      --btnText: #ffffff;
-      --danger: #dc2626;
-      --radius: 12px;
-    }
+:root{
+  --bg: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --line: rgba(2,6,23,.12);
+  --shadow: 0 12px 30px rgba(2,6,23,.10);
+  --primary: #0b4f6c;
+  --primary2: #01baef;
+  --btn: #0f172a;
+  --btnText: #ffffff;
+  --danger: #dc2626;
+  --radius: 12px;
+}
 
-    body{
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
-    header{
-      position: sticky;
-      top: 0;
-      background: rgba(255,255,255,.9);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--line);
-    }
+header{
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
 
-    .topbar{
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+.topbar{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    .add-btn{
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: linear-gradient(135deg, var(--primary), var(--primary2));
-      color: #fff;
-      font-size: 22px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-    }
+.add-btn{
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  color: #fff;
+  font-size: 22px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
 
-    main{
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px;
-    }
+main{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  flex: 1;
+}
 
-    .counters{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
+.counters{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
 
-    .counter-card{
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 12px;
-      background: #fff;
-      box-shadow: 0 10px 22px rgba(2,6,23,.06);
-      width: 240px;
-    }
+.counter-card{
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px;
+  background: #fff;
+  box-shadow: 0 10px 22px rgba(2,6,23,.06);
+  width: 240px;
+}
 
-    .counter-title{
-      margin-bottom: 10px;
-    }
+.counter-title{
+  margin-bottom: 10px;
+}
 
-    .counter-title input{
-      width: 100%;
-      border: none;
-      border-bottom: 1px solid var(--line);
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--primary);
-      outline: none;
-      background: transparent;
-      padding: 4px 0;
-    }
+.counter-title input{
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  outline: none;
+  background: transparent;
+  padding: 4px 0;
+}
 
-    .counter-ui{
-      display: grid;
-      grid-template-columns: 48px 1fr 48px;
-      align-items: center;
-      gap: 10px;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #fafafa;
-    }
+.counter-ui{
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fafafa;
+}
 
-    .btn{
-      width: 48px;
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--btn);
-      color: var(--btnText);
-      font-size: 20px;
-      font-weight: 900;
-      cursor: pointer;
-    }
+.btn{
+  width: 48px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--btn);
+  color: var(--btnText);
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+}
 
-    .value{
-      text-align: center;
-      font-size: 28px;
-      font-weight: 900;
-    }
+.value{
+  text-align: center;
+  font-size: 28px;
+  font-weight: 900;
+}
 
-    .remove{
-      margin-top: 10px;
-      width: 100%;
-      padding: 6px;
-      border-radius: 8px;
-      border: 1px solid rgba(220,38,38,.25);
-      background: rgba(220,38,38,.08);
-      color: var(--danger);
-      font-size: 12px;
-      cursor: pointer;
-      font-weight: 800;
-    }
+.remove{
+  margin-top: 10px;
+  width: 100%;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(220,38,38,.25);
+  background: rgba(220,38,38,.08);
+  color: var(--danger);
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 800;
+}
 
-  </style>
+/* FOOTER */
+
+footer{
+  border-top: 1px solid var(--line);
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  background: #fafafa;
+}
+
+</style>
 </head>
 
 <body>
 
 <header>
-  <div class="topbar">
-    <h2>Multi Counters</h2>
-    <button class="add-btn" id="addCounterBtn">+</button>
-  </div>
+<div class="topbar">
+<h2>Multi Counters</h2>
+<button class="add-btn" id="addCounterBtn">+</button>
+</div>
 </header>
 
 <main>
-  <section class="counters" id="counters"></section>
+<section class="counters" id="counters"></section>
 </main>
 
+<footer>
+© 2026 ALAN HERNANDEZ · All rights reserved
+</footer>
+
 <script>
-  const countersWrap = document.getElementById("counters");
-  const addBtn = document.getElementById("addCounterBtn");
 
-  let counters = JSON.parse(localStorage.getItem("counters")) || [];
+const countersWrap = document.getElementById("counters");
+const addBtn = document.getElementById("addCounterBtn");
 
-  function saveCounters() {
-    localStorage.setItem("counters", JSON.stringify(counters));
-  }
+let counters = JSON.parse(localStorage.getItem("counters")) || [];
 
-  function renderCounters() {
-    countersWrap.innerHTML = "";
+function saveCounters(){
+localStorage.setItem("counters", JSON.stringify(counters));
+}
 
-    counters.forEach((counter, index) => {
-      const card = document.createElement("div");
-      card.className = "counter-card";
+function renderCounters(){
 
-      card.innerHTML = `
-        <div class="counter-title">
-          <input type="text" value="${counter.title}" data-index="${index}" />
-        </div>
+countersWrap.innerHTML="";
 
-        <div class="counter-ui">
-          <button class="btn dec" data-index="${index}">−</button>
-          <div class="value">${counter.value}</div>
-          <button class="btn inc" data-index="${index}">+</button>
-        </div>
+counters.forEach((counter,index)=>{
 
-        <button class="remove" data-index="${index}">Eliminar</button>
-      `;
+const card=document.createElement("div");
+card.className="counter-card";
 
-      countersWrap.appendChild(card);
-    });
-  }
+card.innerHTML=`
+<div class="counter-title">
+<input type="text" value="${counter.title}" data-index="${index}">
+</div>
 
-  function addCounter() {
-    counters.push({
-      title: `Contador ${counters.length + 1}`,
-      value: 0
-    });
-    saveCounters();
-    renderCounters();
-  }
+<div class="counter-ui">
+<button class="btn dec" data-index="${index}">−</button>
+<div class="value">${counter.value}</div>
+<button class="btn inc" data-index="${index}">+</button>
+</div>
 
-  countersWrap.addEventListener("click", (e) => {
-    const index = e.target.dataset.index;
+<button class="remove" data-index="${index}">Eliminar</button>
+`;
 
-    if (e.target.classList.contains("inc")) {
-      counters[index].value++;
-    }
+countersWrap.appendChild(card);
 
-    if (e.target.classList.contains("dec")) {
-      counters[index].value--;
-    }
+});
 
-    if (e.target.classList.contains("remove")) {
-      counters.splice(index, 1);
-    }
+}
 
-    saveCounters();
-    renderCounters();
-  });
+function addCounter(){
 
-  countersWrap.addEventListener("input", (e) => {
-    if (e.target.tagName === "INPUT") {
-      const index = e.target.dataset.index;
-      counters[index].title = e.target.value;
-      saveCounters();
-    }
-  });
+counters.push({
+title:`Contador ${counters.length+1}`,
+value:0
+});
 
-  addBtn.addEventListener("click", addCounter);
+saveCounters();
+renderCounters();
 
-  renderCounters();
+}
+
+countersWrap.addEventListener("click",(e)=>{
+
+const index=e.target.dataset.index;
+
+if(e.target.classList.contains("inc")){
+counters[index].value++;
+}
+
+if(e.target.classList.contains("dec")){
+counters[index].value--;
+}
+
+if(e.target.classList.contains("remove")){
+counters.splice(index,1);
+}
+
+saveCounters();
+renderCounters();
+
+});
+
+countersWrap.addEventListener("input",(e)=>{
+
+if(e.target.tagName==="INPUT"){
+
+const index=e.target.dataset.index;
+counters[index].title=e.target.value;
+saveCounters();
+
+}
+
+});
+
+addBtn.addEventListener("click",addCounter);
+
+renderCounters();
+
 </script>
 
 </body>
